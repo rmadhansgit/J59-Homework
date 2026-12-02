@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Storage</title>
+</head>
+<body>
+
+
+    <h1>
+        hello welcome this is Local Storage
+
+        
+    </h1>
+    <button onclick="view()">summit</button>
+
+    <h2>Session Storage</h2>
+
+    <P>THE SESSION STORAGE STORED DATA UNTIL THE TAB WILL COLSING</P>
+
+    <BUtton onclick="show()">Click</BUtton>
+
+
+    <h3>Cookiee</h3>
+
+    <p>The cookie Storage stored minimum amount of data(4kb)</p>
+    <button onclick="press()">press</button>
+   
+    
+
+    <script>
+
+        function view(){
+
+        localStorage.setItem("name", "madhan");
+           
+    
+
+     
+            alert("this is local storage so saved permenently untill i deleted :", localStorage.getItem("name"));
+
+
+        }
+
+        function show(){
+
+             sessionStorage.setItem("name", "Virat");
+            alert("SessionStorage Saved...", localStorage.getItem("name"));
+        }
+
+
+        function press(){
+
+             document.cookie = "username=Aadhi; max-age=86400; path=/";
+
+            document.getElementById("result").innerHTML =
+                "Cookie Saved Successfully!";
+        }
+
+
+
+
+
+
+
+
+    </script>
+    
+</body>
+</html>
