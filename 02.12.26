@@ -1,0 +1,62 @@
+// main.js
+
+import { add, sub, mul, div } from './calculator.js';
+
+function calculate(operation) {
+    let a = Number(document.getElementById("num1").value);
+    let b = Number(document.getElementById("num2").value);
+    let result;
+
+    if (operation === "add") result = add(a, b);
+    if (operation === "sub") result = sub(a, b);
+    if (operation === "mul") result = mul(a, b);
+    if (operation === "div") result = div(a, b);
+
+    document.getElementById("result").innerText = result;
+}
+
+window.calculate = calculate;
+
+
+//module.js
+
+export function add(a, b) {
+    return a + b;
+   }
+
+export function sub(a, b) {
+    return a - b;
+   }
+
+export function mul(a, b) {
+    return a * b;
+  }
+
+// module.html
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title> Calculator</title>
+</head>
+<body>
+
+    <h2> Calculator</h2>
+
+    <input type="number" id="num1" placeholder="Enter First Number">
+    <br><br>
+
+    <input type="number" id="num2" placeholder="Enter Second Number">
+    <br><br>
+
+    <button onclick="calculate('add')">Addition (+)</button>
+    <button onclick="calculate('sub')">Subtraction (-)</button>
+    <button onclick="calculate('mul')">Multiplication (*)</button>
+   
+
+    <h3>Result: <span id="result"></span></h3>
+
+    <script type="module" src="main.js"></script>
+
+</body>
+</html>
