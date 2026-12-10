@@ -1,0 +1,63 @@
+
+import java.lang.annotation.*;
+import java.lang.reflect.*;
+
+// 1. Create custom annotation
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.FIELD)
+@interface MyAnnotation {
+}
+
+// 2. Dependency class
+class Engine {
+    public void start() {
+        System.out.println("Engine Started!");
+    }
+}
+
+// 3. Main class
+class Car {
+
+    @MyAnnotation
+    Engine engine;
+}
+
+// 4. Dependency Injection Container
+class Container {
+
+    public static void inject(Object obj) throws Exception {
+
+        Class<?> clazz = obj.getClass();
+
+        Field[] fields = clazz.getDeclaredFields();
+
+        for (Field field : fields) {
+
+            if (field.isAnnotationPresent(MyAnnotation.class)) {
+
+                Object dependency =
+                    field.getType()
+                         .getDeclaredConstructor()
+                         .newInstance();
+
+                field.setAccessible(true);
+
+                field.set(obj, dependency);
+            }
+        }
+    }
+}
+
+// 5. Main method
+public class Main {
+
+    public static void main(String[] args)
+            throws Exception {
+
+        Car car = new Car();
+
+        Container.inject(car);
+
+        car.engine.start();
+    }
+}
