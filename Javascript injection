@@ -1,0 +1,34 @@
+
+class Logger {
+    log(message: string) {
+        console.log("LOG:", message);
+    }
+}
+
+// Inject decorator
+function Inject(dependency: any) {
+    return function (target: any, propertyKey: string) {
+        target[propertyKey] = dependency;
+    };
+}
+
+class UserService {
+
+    @Inject(new Logger())
+    logger!: Logger;
+
+    createUser(name: string) {
+
+        console.log("User created:", name);
+
+        this.logger.log(
+            "User creation successful"
+        );
+    }
+}
+
+// Create object
+const userService = new UserService();
+
+// Call method
+userService.createUser("Raja");
